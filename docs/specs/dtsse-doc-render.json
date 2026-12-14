@@ -4,7 +4,7 @@
     "title": "dtsse-doc-render",
     "version": "1.0.0",
     "summary": "Docmosis-compatible template merge and conversion service.",
-    "description": "Renders a Word (.docx) template with JSON data and converts the result to PDF, DOCX, DOC, ODT, HTML or TXT.\nIt implements the Docmosis Tornado REST operations that services use (`render` and `convert`), under both the\n`/rs` and the `/api` prefix, so an existing Docmosis client only changes its base URL.\n\nTemplates are always sent with the request, either inline (`templateBase64`, `templateFile`) or as `includes`.\nNaming a stored template is not supported, and nothing is stored between requests. There is no authentication:\nan `accessKey` is accepted and ignored.\n\nErrors use the Docmosis shape: `{\"succeeded\": false, \"shortMsg\": \"...\", \"longMsg\": \"...\"}`.\n\nThe `/rs/*` and `/api/*` paths are the same operations. Each `/api/*` operation has the `Api` suffix on its\n`operationId`, and shares its request and response definitions with the `/rs/*` one.\n",
+    "description": "Renders a Word (.docx) template with JSON data and converts the result to PDF, DOCX, DOC, ODT, HTML or TXT.\nIt implements the Docmosis Tornado REST operations that services use (`render` and `convert`), under both the\n`/rs` and the `/api` prefix, so an existing Docmosis client only changes its base URL.\n\nTemplates are sent with the request, either inline (`templateBase64`, `templateFile`) or as `includes`. When the\nservice runs with `TEMPLATES_DIR`, a request may instead name a template in that directory with `templateName`,\nand `ref:` tags fall back to the directory for includes the request did not send. Nothing is stored between\nrequests. There is no authentication:\nan `accessKey` is accepted and ignored.\n\nErrors use the Docmosis shape: `{\"succeeded\": false, \"shortMsg\": \"...\", \"longMsg\": \"...\"}`.\n\nThe `/rs/*` and `/api/*` paths are the same operations. Each `/api/*` operation has the `Api` suffix on its\n`operationId`, and shares its request and response definitions with the `/rs/*` one.\n",
     "license": {
       "name": "MIT",
       "identifier": "MIT"
@@ -646,7 +646,7 @@
           },
           "templateName": {
             "type": "string",
-            "description": "Used only to name the template in error messages."
+            "description": "The file name of a template in the service's `TEMPLATES_DIR`, used when no inline template is sent. An unknown\nname, or one that is not a bare file name, returns 400 `Template Not found [name]`; a file that exists but cannot be read returns 500. Without `TEMPLATES_DIR`, and\nwhen an inline template is sent, it only names the template in error messages.\n"
           },
           "includes": {
             "type": "object",
