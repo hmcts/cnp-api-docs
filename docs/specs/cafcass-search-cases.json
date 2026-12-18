@@ -1041,6 +1041,30 @@
             "type": "string",
             "example": "Coventry Combined Court Centre"
           },
+          "newAllegationsOfHarmYesNo": {
+            "type": "string",
+            "example": "Yes"
+          },
+          "newAllegationsOfHarmDomesticAbuseYesNo": {
+            "type": "string",
+            "example": "Yes"
+          },
+          "newAllegationsOfHarmChildAbductionYesNo": {
+            "type": "string",
+            "example": "Yes"
+          },
+          "newAllegationsOfHarmChildAbuseYesNo": {
+            "type": "string",
+            "example": "Yes"
+          },
+          "newAllegationsOfHarmSubstanceAbuseYesNo": {
+            "type": "string",
+            "example": "Yes"
+          },
+          "newAllegationsOfHarmOtherConcerns": {
+            "type": "string",
+            "example": "Yes"
+          },
           "otherPeopleInTheCaseTable": {
             "type": "array",
             "items": {
